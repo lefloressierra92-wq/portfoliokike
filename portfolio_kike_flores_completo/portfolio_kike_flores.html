@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kike Flores Sierra | Productor Multiplataforma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --accent-blue: #2c4a6b;
+            --light-gray: #d4d4d4;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--light-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background-image: url('portfolio_assets/processed_images/kike_hero_photo.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.85) 0%, rgba(26, 26, 26, 0.80) 50%, rgba(44, 74, 107, 0.75) 100%);
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(10, 10, 10, 0.6) 100%);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--light-gray);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-blue);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--secondary-dark);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--light-gray);
+        }
+
+        .about-text strong {
+            color: var(--white);
+        }
+
+        /* Experience Section */
+        .experience-item {
+            margin-bottom: 5rem;
+            padding: 3rem;
+            background: var(--secondary-dark);
+            border-left: 4px solid var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        .experience-item:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 10px 30px rgba(44, 74, 107, 0.3);
+        }
+
+        .experience-header {
+            margin-bottom: 2rem;
+        }
+
+        .experience-title {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-period {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .experience-role {
+            font-size: 1.3rem;
+            color: var(--light-gray);
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .experience-description {
+            margin-top: 1.5rem;
+            line-height: 1.8;
+            color: var(--light-gray);
+        }
+
+        .experience-description ul {
+            margin-top: 1rem;
+            padding-left: 2rem;
+        }
+
+        .experience-description li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+            aspect-ratio: 16/9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            filter: grayscale(20%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.8), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Cinema Section */
+        .cinema {
+            background: var(--secondary-dark);
+        }
+
+        .cinema-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .cinema-card {
+            background: var(--primary-dark);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cinema-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(44, 74, 107, 0.4);
+        }
+
+        .cinema-poster {
+            width: 100%;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+        }
+
+        .cinema-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .cinema-card:hover .cinema-poster img {
+            transform: scale(1.05);
+        }
+
+        .cinema-info {
+            padding: 2rem;
+        }
+
+        .cinema-title {
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .cinema-role {
+            color: var(--accent-blue);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .cinema-year {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-trailer {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--accent-blue);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .btn-trailer:hover {
+            background: #3d5a7c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(44, 74, 107, 0.5);
+        }
+
+        /* Advertising Section */
+        .advertising-content {
+            margin-top: 3rem;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .brand-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--secondary-dark);
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .brand-item:hover {
+            background: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .production-companies {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--secondary-dark);
+            border-radius: 8px;
+        }
+
+        .production-companies h3 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .companies-list {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: var(--light-gray);
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--secondary-dark);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            padding: 2rem;
+            background: var(--primary-dark);
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .skill-number {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-size: 1.2rem;
+            color: var(--white);
+            line-height: 1.5;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            padding: 2.5rem;
+            background: var(--secondary-dark);
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-label {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .contact-value a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-value a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        footer p {
+            color: var(--light-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            z-index: 999;
+            background: var(--accent-blue);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lang-toggle:hover {
+            background: #3d5a7c;
+            transform: scale(1.05);
+        }
+
+        .lang-toggle a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">KIKE FLORES</div>
+            <ul>
+                <li><a href="#about">SOBRE MÍ</a></li>
+                <li><a href="#television">TELEVISIÓN</a></li>
+                <li><a href="#cinema">CINE</a></li>
+                <li><a href="#advertising">PUBLICIDAD</a></li>
+                <li><a href="#skills">HABILIDADES</a></li>
+                <li><a href="#contact">CONTACTO</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <a href="portfolio_kike_flores_en.html">EN</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>KIKE FLORES SIERRA</h1>
+            <p class="subtitle">Productor Multiplataforma</p>
+            <p class="tagline">TV • Digital • Radio • Cine • Publicidad</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">Sobre Mí</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>Formado en Relaciones Internacionales y Comunicación Política</strong>, y apasionado de las creaciones audiovisuales.</p>
+                <p style="margin-top: 1.5rem;">Más de <strong>7 años orientado al manejo de operaciones de pequeña y gran escala</strong> en medios de comunicación, campañas publicitarias y cine.</p>
+            </div>
+            <div class="about-text">
+                <p>Mi enfoque combina <strong>gestión administrativa, ejecutiva y técnica</strong> para la producción de contenidos multiplataforma, eventos masivos y proyectos cinematográficos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Television Section -->
+    <section id="television">
+        <h2 class="section-title">Televisión</h2>
+
+        <!-- ICN -->
+        <div class="experience-item">
+            <div class="experience-header">
+                <h3 class="experience-title">ICN</h3>
+                <p class="experience-period">2023 - 2025</p>
+                <p class="experience-role">Gerente de Producción</p>
+            </div>
+            <div class="experience-description">
+                <ul>
+                    <li>Creación conjunta y diseño de la programación total del medio</li>
+                    <li>Diseño de producción y estrategia de adquisiciones y contrataciones</li>
+                    <li>Planificación financiera POA y operativa</li>
+                    <li>Ejecución de transmisiones especiales</li>
+                    <li>Manejo de proveedurías</li>
+                    <li>Dirección de programas especiales</li>
+                    <li>Supervisión operativa</li>
+                </ul>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/icn_set.jpg" alt="ICN Set"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/icn_presentadores.jpg" alt="ICN Presentadores"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/icn_sports_tranmisiones_especiales.jpg" alt="ICN Sports"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/icn_realidad_aumentada.jpg" alt="ICN Realidad Aumentada"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/icn_cuestion_de_enfoques.jpg" alt="ICN Cuestión de Enfoques"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/icn_set_nuevo.jpg" alt="ICN Set Nuevo"></div>
+            </div>
+        </div>
+
+        <!-- TVC -->
+        <div class="experience-item">
+            <div class="experience-header">
+                <h3 class="experience-title">Televicentro y Emisoras Unidas</h3>
+                <p class="experience-period">2019 - 2022</p>
+                <p class="experience-role">Productor y Director de Eventos Especiales</p>
+            </div>
+            <div class="experience-description">
+                <p><strong>Eventos Masivos:</strong> Preproducción y ejecución de Alboradas de la Virgen de Suyapa, Desfiles 15 de Septiembre, Conciertos y Chonguengues</p>
+                <p><strong>Dirección de Programas:</strong> Las Mañanas del 5, Con Todo, Sábado Feliz, El Macaneo (radio y TV)</p>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/balcon_tvc.jpg" alt="TVC Control"></div>
+                <div class="gallery-item"><img src="portfolio_assets/extracted_frames/tvc_lm5_frame.jpg" alt="Las Mañanas del 5"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/tvc_chonguengue.jpg" alt="Chonguengue"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/tvc_desfiles.jpg" alt="Desfiles 15 de Septiembre"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/kike_con_crew_tvc.jpg" alt="Kike con Crew"></div>
+                <div class="gallery-item"><img src="portfolio_assets/extracted_frames/tvc_teleton_set_frame.jpg" alt="Teletón"></div>
+            </div>
+        </div>
+
+        <!-- LTV -->
+        <div class="experience-item">
+            <div class="experience-header">
+                <h3 class="experience-title">LTV - El canal de La Tribuna</h3>
+                <p class="experience-period">2018 - 2019</p>
+                <p class="experience-role">Productor y Director de Formatos</p>
+            </div>
+            <div class="experience-description">
+                <p>Producción y dirección de formatos informativos y de entretenimiento</p>
+                <p><strong>Proyecto Especial:</strong> Productor de campo para mini documental de caravana de migrantes hondureños en Guatemala y México</p>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/screenshot_ltv_noticiero.jpg" alt="LTV Noticiero"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/balcon_ltv.jpg" alt="LTV Control"></div>
+                <div class="gallery-item"><img src="portfolio_assets/extracted_frames/ltv_caravana_frame.jpg" alt="Caravana Migrantes"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/kike_en_set_ltv.jpg" alt="Kike en Set"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinema Section -->
+    <section id="cinema" class="cinema">
+        <h2 class="section-title">Cine</h2>
+        <div class="cinema-grid">
+            <!-- La Jaula -->
+            <div class="cinema-card">
+                <div class="cinema-poster">
+                    <img src="portfolio_assets/processed_images/la_jaula_2.jpg" alt="La Jaula">
+                </div>
+                <div class="cinema-info">
+                    <h3 class="cinema-title">La Jaula</h3>
+                    <p class="cinema-role">Productor de Campo</p>
+                    <p class="cinema-year">2017</p>
+                    <a href="https://www.youtube.com/watch?v=dZ0mqS0mhTI" target="_blank" class="btn-trailer">VER TRAILER</a>
+                </div>
+            </div>
+
+            <!-- Morazán -->
+            <div class="cinema-card">
+                <div class="cinema-poster">
+                    <img src="portfolio_assets/processed_images/morazan_escena_3.jpg" alt="Morazán">
+                </div>
+                <div class="cinema-info">
+                    <h3 class="cinema-title">Morazán</h3>
+                    <p class="cinema-role">Productor de Campo</p>
+                    <p class="cinema-year">2017</p>
+                    <a href="https://www.youtube.com/watch?v=pt-bXLnmGQg" target="_blank" class="btn-trailer">VER TRAILER</a>
+                </div>
+            </div>
+
+            <!-- Días de Luz -->
+            <div class="cinema-card">
+                <div class="cinema-poster">
+                    <img src="portfolio_assets/processed_images/dias_de_luz_3.jpg" alt="Días de Luz">
+                </div>
+                <div class="cinema-info">
+                    <h3 class="cinema-title">Días de Luz</h3>
+                    <p class="cinema-role">Asistente de Producción</p>
+                    <p class="cinema-year">2018</p>
+                    <a href="https://www.youtube.com/watch?v=1zqaPyNrXQM" target="_blank" class="btn-trailer">VER TRAILER</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advertising Section -->
+    <section id="advertising">
+        <h2 class="section-title">Publicidad</h2>
+        <div class="advertising-content">
+            <p style="font-size: 1.2rem; color: var(--light-gray); margin-bottom: 2rem;">
+                <strong>Roles:</strong> Coordinador de Producción, Asistente de Dirección y Productor de Campo
+            </p>
+
+            <div class="brands-grid">
+                <div class="brand-item">
+                    <div class="brand-name">Banco Atlántida</div>
+                </div>
+                <div class="brand-item">
+                    <div class="brand-name">Tigo</div>
+                </div>
+                <div class="brand-item">
+                    <div class="brand-name">Policía Nacional</div>
+                </div>
+                <div class="brand-item">
+                    <div class="brand-name">Econo Rent</div>
+                </div>
+            </div>
+
+            <div class="production-companies">
+                <h3>Productoras</h3>
+                <div class="companies-list">
+                    <span>HTW</span> • <span>Lobo Feroz</span> • <span>Mafalda Films</span> • <span>4am Saatchi</span>
+                </div>
+            </div>
+
+            <div class="gallery" style="margin-top: 3rem;">
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/ba_1.jpg" alt="Banco Atlántida"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/dpi.jpg" alt="Policía Nacional"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/loto.jpg" alt="Loto"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/foto_kike_en_oficina.jpg" alt="Kike en Oficina"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/foto_kike_y_equipo_comercial_tigo.jpg" alt="Equipo Tigo"></div>
+                <div class="gallery-item"><img src="portfolio_assets/processed_images/kike_en_monitor_comercial.jpg" alt="Kike en Monitor"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <h2 class="section-title">Habilidades</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-number">01</div>
+                <div class="skill-name">Gestión de proyectos creativos y administrativos</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-number">02</div>
+                <div class="skill-name">Creación y ejecución de presupuestos</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-number">03</div>
+                <div class="skill-name">Gestión de talentos y casting</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-number">04</div>
+                <div class="skill-name">Logística operativa</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-number">05</div>
+                <div class="skill-name">Estrategia de comunicación</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <div class="contact-label">Teléfono</div>
+                <div class="contact-value"><a href="tel:+50488148847">+504 8814-8847</a></div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="mailto:lefloressierra92@gmail.com">lefloressierra92@gmail.com</a></div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💼</div>
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-value"><a href="https://www.linkedin.com/in/luis-flores-sierra/" target="_blank">luis-flores-sierra</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Kike Flores Sierra. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
